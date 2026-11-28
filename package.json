@@ -5,10 +5,19 @@
   "bin": {
     "prune": "./install.js"
   },
+  "scripts": {
+    "build": "tsc"
+  },
   "files": [
     "install.js",
+    "install.ts",
+    "tsconfig.json",
     "SKILL.md",
     "HARNESSES.md"
   ],
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  },
   "license": "MIT"
 }

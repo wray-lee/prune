@@ -169,8 +169,10 @@ bunx github:wray-lee/prune --path /custom/path/to/skills/prune
 prune/
 ├── SKILL.md              # 6ステップの整理手順と判断ルール
 ├── HARNESSES.md          # 各ツールのパス・フック・プラグイン・スナップショット対応表
-├── install.js            # bunx / npx 用のマルチハーネス対応インストーラ
-├── package.json          # CLI 実行設定
+├── install.ts            # マルチハーネス対応インストーラ（TypeScript ソース）
+├── install.js            # bunx / npx 向けにコンパイル済みのエントリポイント
+├── tsconfig.json         # TypeScript コンパイル設定
+├── package.json          # CLI・ビルド設定
 ├── LICENSE               # MIT ライセンス
 ├── assets/               # 構成図・フロー図（SVG）
 │   ├── architecture.svg

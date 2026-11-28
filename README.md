@@ -169,8 +169,10 @@ Then reload plugins in Claude Code (or restart your session):
 prune/
 ├── SKILL.md              # Main 6-step pruning workflow
 ├── HARNESSES.md          # Lookup map for paths, hooks, plugins & snapshots
-├── install.js            # Multi-harness installer for bunx / npx
-├── package.json          # CLI bin configuration
+├── install.ts            # Multi-harness installer source (TypeScript)
+├── install.js            # Compiled CLI entrypoint for bunx / npx
+├── tsconfig.json         # TypeScript compiler config
+├── package.json          # CLI bin & build configuration
 ├── LICENSE               # MIT License
 ├── assets/               # Architecture & workflow diagrams
 │   ├── architecture.svg

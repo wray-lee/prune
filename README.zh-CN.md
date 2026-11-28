@@ -169,8 +169,10 @@ bunx github:wray-lee/prune --path /custom/path/to/skills/prune
 prune/
 ├── SKILL.md              # 6 步清理流程与判断标准
 ├── HARNESSES.md          # 各 AI 编程工具的路径、Hook、插件与快照位置表
-├── install.js            # bunx / npx 多工具安装脚本
-├── package.json          # CLI 入口配置
+├── install.ts            # 多工具安装脚本源码（TypeScript）
+├── install.js            # 编译后的 bunx / npx 入口文件
+├── tsconfig.json         # TypeScript 编译配置
+├── package.json          # CLI 与构建配置
 ├── LICENSE               # MIT 开源协议
 ├── assets/               # 架构图与流程图
 │   ├── architecture.svg
