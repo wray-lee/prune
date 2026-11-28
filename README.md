@@ -2,13 +2,13 @@
 
 # ✂️ Prune
 
-### **Surgical Context Hygiene & Prompt Pruning Skill for AI Coding Agents**
+### **Keep your AI coding agent's always-loaded context lean, clean, and up to date**
 
 *Snapshot → State → Audit → Apply → Verify → Report*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-Skill-blueviolet?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+PHBhdGggZD0iTTEyIDJMMyA3djEwbDkgNSA5LTVWN2wtOS01eiIvPjwvc3ZnPg==)](https://docs.anthropic.com/en/docs/claude-code)
-[![Multi-Harness](https://img.shields.io/badge/Harnesses-Claude_%7C_Codex_%7C_Agy_%7C_Cursor-0ea5e9)]()
+[![Multi-Harness](https://img.shields.io/badge/Works_with-Claude_%7C_Codex_%7C_Agy_%7C_Cursor-0ea5e9)]()
 [![Install with bunx](https://img.shields.io/badge/Install_with-bunx_|_npx-success?logo=bun)](https://bun.sh)
 [![Platform](https://img.shields.io/badge/Platform-Win%20%7C%20Mac%20%7C%20Linux-brightgreen)]()
 
@@ -19,156 +19,160 @@
 <br/>
 
 <p align="center">
-  <img src="assets/architecture.svg" alt="Prune Context Hygiene Architecture" width="100%" />
+  <img src="assets/architecture.svg" alt="Prune Architecture" width="100%" />
 </p>
 
 </div>
 
 ---
 
-## 🌟 Overview: Why Prune?
+## Why Prune?
 
-Over time, AI coding agents accumulate **always-loaded context sediment** — stale project instructions, superseded `MEMORY.md` entries, redundant sibling harness rules (`AGENTS.md` + `CLAUDE.md` + `GEMINI.md`), verbose model-invoked skill descriptions, and forgotten context-injecting hooks. Every extra byte burns tokens on **every single turn** and dilutes model attention.
+If you use Claude Code, Codex, or Gemini CLI for a few weeks, the files that load on **every single turn** quietly pile up: old rules in `CLAUDE.md`, finished tasks lingering in `MEMORY.md`, the same guidelines repeated across `AGENTS.md` and `CLAUDE.md`, wordy skill descriptions, and hooks injecting text you forgot existed.
 
-**Prune** cuts always-loaded prompt material down to what is still live, using a **snapshot-first, evidence-quoted, single-source-of-truth** workflow across your projects and global harness configurations.
+Every extra kilobyte burns tokens on every turn and competes for the model's attention.
 
-### 🎯 Core Principles
+**Prune** audits everything that loads automatically—either for the current project or across your global user setup—backs it all up first, and trims it down to what still matters today.
 
-1. **Snapshot Before Any Edit**: Every in-scope file and settings config is copied to a dated snapshot directory (`snap-prune-<YYYYMMDD>/`) before a single line is touched.
-2. **Evidence-Quoted Verdicts**: Every change (`TRIM`, `MERGE`, `ARCHIVE`, `DELETE`) quotes the exact line it rests on and preserves protected user authorizations, safety, identity, budget, and resource constraints.
-3. **Single Source of Truth (SSOT)**: Coexisting sibling repo files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, etc.) are audited together so shared rules live in one canonical file instead of drifting across harnesses.
-4. **Manual-Only Execution**: Shipped with `disable-model-invocation: true` so `/prune` only runs when you explicitly invoke it — never autonomously mid-task.
-5. **Uncommitted Diff & Verification**: Validates every memory link, hook script path, JSON/TOML/YAML syntax, remeasures byte sizes, and leaves `git diff --stat` uncommitted for your review.
+### Built to be safe by default
 
----
-
-## 📦 What Is in Scope? (4 Universal Categories)
-
-| Category | Examples | Why It Matters |
-|:---|:---|:---|
-| **1. Instruction & Rule Files** | `AGENTS.md`, `CLAUDE.md`, `CLAUDE.local.md`, `GEMINI.md`, `.cursorrules`, `.agents/rules/*.md` | Unconditional / `always_on` rules load into every session turn. |
-| **2. Auto-Loaded Memory** | `MEMORY.md` index & linked `memory/*.md` files | Index lines load automatically; stale or finished items waste recall slots. |
-| **3. Skill & Subagent Pointers** | `skills/*/SKILL.md`, `agents/*.md` frontmatter `description` | Model-invoked descriptions sit in context every turn; manual skills shouldn't. |
-| **4. Context Hooks & Plugins** | `SessionStart`, `UserPromptSubmit`, `PreCompact`, `additionalContext` hooks & enabled plugins | Hooks silently inject text on lifecycle events; Prune runs or inspects scripts to measure real payload bytes. |
+- **Full backup before touching anything**: Every file and hook config in scope is copied to a dated snapshot folder (`snap-prune-<YYYYMMDD>/`) before a single line changes.
+- **No silent guessing**: Every edit quotes the exact line it's based on. Active user decisions, safety rules, identity, budget caps, and resource limits are explicitly protected.
+- **One source of truth across tools**: If a repo has both `AGENTS.md` and `CLAUDE.md` (or `GEMINI.md`), Prune audits them together and consolidates shared rules into one place instead of letting them drift apart.
+- **Manual trigger only**: Ships with `disable-model-invocation: true`, so `/prune` only runs when you ask for it—never unexpectedly mid-task.
+- **Clean review workflow**: After editing, Prune checks memory links, hook scripts, and config syntax, prints a before/after byte-size table, and leaves `git diff --stat` uncommitted for you to review.
 
 ---
 
-## 🔀 Two Modes & Multi-Harness Targeting
+## What Gets Cleaned Up?
 
-Prune reads [`HARNESSES.md`](HARNESSES.md) at discovery time to map each harness to exact paths, hook configurations, plugins, and snapshot roots:
+Prune checks four types of material that silently eat context on every session:
 
-| Command | Scope | Behavior |
+| What | Examples | Why it adds up |
 |:---|:---|:---|
-| `/prune` | **Project (Default)** | Auto-detects the active harness + sweeps sibling repo instruction files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, etc.) together for cross-file deduplication. Global files remain untouched. |
-| `/prune <harness>` | **Project (Targeted)** | Restricts project sweep strictly to a single harness (`claude`, `codex`, `agy`, `cursor`, etc.). |
-| `/prune all` | **Project (All Harnesses)** | Sweeps every detected harness in the current workspace in full. |
-| `/prune global` | **Global (Active Harness)** | Audits user-level material for the active harness (plus `~/.agents/skills/` if loaded). Moves project-specific rules down to project docs; lists orphaned/cached plugin versions. |
-| `/prune global all` | **Global (All Harnesses)** | Audits user-level configs across every detected harness while keeping upstream plugins & built-in files read-only. |
+| **Instruction & rule files** | `AGENTS.md`, `CLAUDE.md`, `CLAUDE.local.md`, `GEMINI.md`, `.cursorrules`, `.agents/rules/*.md` | Unconditional / `always_on` rules get loaded every turn, even after the work they describe is long over. |
+| **Auto-loaded memory** | `MEMORY.md` index & linked `memory/*.md` files | Index lines load every session; finished tasks or outdated notes crowd out useful recall. |
+| **Skill & subagent descriptions** | `skills/*/SKILL.md`, `agents/*.md` frontmatter | Model-invoked descriptions sit in context every turn; strictly manual skills don't need to be advertised to the model. |
+| **Context hooks & plugins** | `SessionStart`, `UserPromptSubmit`, `PreCompact`, `additionalContext` hooks | Hooks silently inject text on lifecycle events; Prune inspects or runs them to measure their actual byte cost. |
+
+---
+
+## Project Mode vs. Global Mode
+
+Prune uses [`HARNESSES.md`](HARNESSES.md) to find the exact files, hooks, plugins, and snapshot locations for each tool:
+
+| Command | What it checks | How it behaves |
+|:---|:---|:---|
+| `/prune` | **Current project** (auto-detected tool) | Detects which coding agent you're running and also picks up sibling repo docs (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, etc.) to deduplicate them together. Leaves global files alone. |
+| `/prune <harness>` | **Current project** (one specific tool) | Restricts the cleanup strictly to one tool (`claude`, `codex`, `agy`, `cursor`, etc.). |
+| `/prune all` | **Current project** (all detected tools) | Sweeps every supported tool found in the workspace. |
+| `/prune global` | **User-level config** (active tool) | Cleans global configs (plus `~/.agents/skills/` if loaded). Moves project-specific rules down to their project docs and flags orphaned/cached plugin versions on disk. |
+| `/prune global all` | **User-level config** (all detected tools) | Audits global configs across every installed tool while keeping upstream plugins and built-in files read-only. |
 
 <details>
-<summary><b>🗺️ Supported Harnesses & Discovery Map</b></summary>
+<summary><b>Supported tools & paths</b></summary>
 
-- **Shared Cross-Agent (`.agents/`)**: `AGENTS.md`, `.agents/rules/*.md`, `.agents/skills/*/SKILL.md`, `~/.agents/skills/*/SKILL.md`
-- **Claude Code (`claude`)**: `CLAUDE.md`, `CLAUDE.local.md`, `.claude/rules/*.md`, `~/.claude/projects/<slug>/memory/`, `.claude/agents/*.md`, `.claude/skills/*/SKILL.md`, `.claude/settings*.json` hooks & plugins
+- **Shared (`.agents/`)**: `AGENTS.md`, `.agents/rules/*.md`, `.agents/skills/*/SKILL.md`, `~/.agents/skills/*/SKILL.md`
+- **Claude Code (`claude`)**: `CLAUDE.md`, `CLAUDE.local.md`, `.claude/rules/*.md`, `~/.claude/projects/<slug>/memory/`, `.claude/agents/*.md`, `.claude/skills/*/SKILL.md`, `.claude/settings*.json`
 - **OpenAI Codex (`codex`)**: `AGENTS.md`, `AGENTS.override.md`, `.codex/skills/*/SKILL.md`, `.codex/config.toml`, `~/.codex/rules/*`, `~/.codex/plugins/`
 - **Antigravity / Gemini CLI (`agy`, `gemini`)**: `GEMINI.md`, `AGENTS.md`, `.agents/` (`.agent/`, `_agents/`, `_agent/`), `~/.gemini/GEMINI.md`, `~/.gemini/config/`, `~/.gemini/antigravity-cli/settings.json`
-- **Additional Discovery**: **Cursor** (`.cursorrules`, `.cursor/rules/*.mdc`), **GitHub Copilot** (`.github/copilot-instructions.md`, `.github/instructions/*.instructions.md`), **Windsurf** (`.windsurfrules`, `.windsurf/rules/*.md`), **OpenCode** (`opencode.json`, `~/.config/opencode/AGENTS.md`)
+- **Also discovered when present**: **Cursor** (`.cursorrules`, `.cursor/rules/*.mdc`), **GitHub Copilot** (`.github/copilot-instructions.md`, `.github/instructions/*.instructions.md`), **Windsurf** (`.windsurfrules`, `.windsurf/rules/*.md`), **OpenCode** (`opencode.json`, `~/.config/opencode/AGENTS.md`)
 
 </details>
 
 ---
 
-## 🔄 6-Step Closed-Loop Pipeline
+## How It Works
 
 <p align="center">
-  <img src="assets/workflow.svg" alt="Prune 6-Step Pipeline" width="100%" />
+  <img src="assets/workflow.svg" alt="Prune 6-Step Workflow" width="100%" />
 </p>
 
-### ⚖️ The 5 Audit Verdicts
+During the audit step, every item gets one clear verdict based on what is actually live right now:
 
-| Verdict | Meaning | Action Taken |
+| Verdict | When it's used | What happens |
 |:---:|:---|:---|
-| **`KEEP`** | Live, unique, and changes model behavior vs. default | Preserved (including all **Protected** user decisions, safety, identity, budget, and resource constraints). |
-| **`TRIM`** | Live but wordy or partially stale | Replaced with exact tighter wording; front-loads leading keywords on pointers. |
-| **`MERGE`** | Duplicates another item (including sibling harness files) | Consolidated into one canonical target file; duplicate lines removed. |
-| **`ARCHIVE`** | Useful history (papers, audits, postmortems) not needed every turn | Underlying file kept safely on disk; always-loaded index line dropped. |
-| **`DELETE`** | Finished work, superseded decision, wrong fact, env cache, or default no-op | Removed cleanly (after snapshot verification). |
+| **`KEEP`** | Still live, unique, and actually changes behavior | Kept as-is (including all **Protected** user constraints, authorizations, safety, identity, and budget rules). |
+| **`TRIM`** | Useful, but wordy or partly outdated | Shortened with exact replacement text; puts the key trigger word up front on pointers. |
+| **`MERGE`** | Repeats something defined elsewhere (including across sibling docs) | Consolidated into one canonical file; duplicate copies removed. |
+| **`ARCHIVE`** | Worth keeping on disk (papers, audits, postmortems), not needed every turn | Underlying file stays untouched; its always-loaded index line is dropped. |
+| **`DELETE`** | Finished work, overridden decisions, wrong facts, lookupable env cache, or default no-ops | Removed cleanly (after verifying it's in the snapshot). |
 
-> 💡 **Large Memory Scaling**: When more than ~25 memory files exist and the harness supports subagents, Step 3 automatically shards the audit across parallel read-only subagents (~20–25 files per batch + 1 document auditor) returning structured verdicts.
+> 💡 **Handles large memory folders**: If you have more than ~25 memory files and your agent supports subagents, Step 3 splits the audit across parallel read-only subagents (~20–25 files each plus one for docs) so it stays fast and thorough.
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
-### 1. Clean Installation (via `bunx` or `npx`)
+### 1. Install (`bunx` or `npx`)
 
-Install directly into your skills directory with a single command — zero bloat, no `.git` folder or docs cluttering your skills folder:
+Install cleanly into your skills folder in one command — no `.git` history or extra docs cluttering `~/.claude/skills/`:
 
-**Using `bunx` (Recommended):**
+**With `bunx` (Recommended):**
 ```bash
 bunx github:wray-lee/prune
 ```
 
-**Or using `npx`:**
+**Or with `npx`:**
 ```bash
 npx github:wray-lee/prune
 ```
 
 <details>
-<summary><b>Multi-harness & custom path installation flags</b></summary>
+<summary><b>Install for other tools or a custom folder</b></summary>
 
 ```bash
-# Install for OpenAI Codex (~/.codex/skills/prune)
+# OpenAI Codex (~/.codex/skills/prune)
 bunx github:wray-lee/prune --harness codex
 
-# Install for Antigravity / Gemini CLI (~/.gemini/config/skills/prune)
+# Antigravity / Gemini CLI (~/.gemini/config/skills/prune)
 bunx github:wray-lee/prune --harness agy
 
-# Install into shared cross-agent skills (~/.agents/skills/prune)
+# Shared cross-agent folder (~/.agents/skills/prune)
 bunx github:wray-lee/prune --harness agents
 
-# Install across Claude Code, Codex, Antigravity, and .agents/ at once
+# All four locations at once
 bunx github:wray-lee/prune --harness all
 
-# Specify a custom target directory
+# Custom path
 bunx github:wray-lee/prune --path /custom/path/to/skills/prune
 ```
 </details>
 
-Then reload plugins inside Claude Code (or restart your harness session):
+Then reload plugins in Claude Code (or restart your session):
 
 ```
 /reload-plugins
 ```
 
-### 2. Usage
+### 2. Run It
 
 ```bash
-# Audit & prune the current project (auto-detects active harness + sibling docs)
+# Clean up the current project (auto-detects your tool + sibling repo docs)
 /prune
 
-# Sweep every detected harness in the current project
+# Sweep every detected tool in the current project
 /prune all
 
-# Audit & prune user-level global configs for the active harness
+# Clean up your global user-level config for the active tool
 /prune global
 
-# Audit & prune user-level configs for Claude Code only
+# Clean up global config for Claude Code only
 /prune global claude
 ```
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 prune/
-├── SKILL.md              # 6-step pruning protocol & verdict specification
-├── HARNESSES.md          # Cross-harness path, hook, plugin & snapshot lookup map
-├── install.js            # Clean multi-harness installer executed by bunx / npx
-├── package.json          # CLI executable definition for bunx / npx
+├── SKILL.md              # Main 6-step pruning workflow
+├── HARNESSES.md          # Lookup map for paths, hooks, plugins & snapshots
+├── install.js            # Multi-harness installer for bunx / npx
+├── package.json          # CLI bin configuration
 ├── LICENSE               # MIT License
-├── assets/               # Architecture & pipeline vector SVG diagrams
+├── assets/               # Architecture & workflow diagrams
 │   ├── architecture.svg
 │   └── workflow.svg
 ├── README.md             # English documentation
@@ -178,14 +182,14 @@ prune/
 
 ---
 
-## 📝 Notes
+## Good to Know
 
-- **`writing-for-agents` Synergy**: If you have a `writing-for-agents` skill installed, Prune automatically applies its conciseness rules (single source of truth, no-ops, sediment removal, short pointers) during the audit.
-- **Instant Rollback**: Every run prints the exact snapshot path (`<project>/tmp/snap-prune-<YYYYMMDD>/` or `~/.agents/tmp/snap-prune-<YYYYMMDD>/`) in the final report alongside a before/after byte-size table.
+- **Works with `writing-for-agents`**: If you have `writing-for-agents` installed, Prune automatically applies its prompt-writing rules (single source of truth, cutting no-ops, removing stale sediment, short pointers) during the audit.
+- **Easy rollback**: The final report always includes a per-file and total byte-size comparison along with the exact snapshot path (`<project>/tmp/snap-prune-<YYYYMMDD>/` or `~/.agents/tmp/snap-prune-<YYYYMMDD>/`) if you ever want to restore anything.
 
 ---
 
-## 📄 License
+## License
 
 Distributed under the [MIT License](LICENSE).
 

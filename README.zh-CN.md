@@ -2,13 +2,13 @@
 
 # ✂️ Prune
 
-### 面向 AI 编程助手的外科手术式常驻上下文治理与精简技能
+### **帮 AI 编程助手清理常驻上下文：删掉过期规则、冗余记忆与无用 Hook**
 
-*Snapshot 快照 → State 锚定 → Audit 审计 → Apply 收敛 → Verify 校验 → Report 报告*
+*备份快照 → 锚定现状 → 逐条审查 → 精简合并 → 校验 Diff → 输出报告*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-Skill-blueviolet?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+PHBhdGggZD0iTTEyIDJMMyA3djEwbDkgNSA5LTVWN2wtOS01eiIvPjwvc3ZnPg==)](https://docs.anthropic.com/en/docs/claude-code)
-[![Multi-Harness](https://img.shields.io/badge/Harnesses-Claude_%7C_Codex_%7C_Agy_%7C_Cursor-0ea5e9)]()
+[![Multi-Harness](https://img.shields.io/badge/支持工具-Claude_%7C_Codex_%7C_Agy_%7C_Cursor-0ea5e9)]()
 [![通过 bunx 安装](https://img.shields.io/badge/%E5%AE%89%E8%A3%85%E6%96%B9%E5%BC%8F-bunx_|_npx-success?logo=bun)](https://bun.sh)
 [![Platform](https://img.shields.io/badge/Platform-Win%20%7C%20Mac%20%7C%20Linux-brightgreen)]()
 
@@ -19,103 +19,107 @@
 <br/>
 
 <p align="center">
-  <img src="assets/architecture.svg" alt="Prune 上下文治理架构图" width="100%" />
+  <img src="assets/architecture.svg" alt="Prune 工作原理概览" width="100%" />
 </p>
 
 </div>
 
 ---
 
-## 🌟 核心理念：为什么需要 Prune？
+## 🌟 为什么需要 Prune？
 
-随着项目推进，AI 编程助手的**常驻提示词（Always-loaded Context）**会不断累积“历史沉积物”：已完结工作的规则残留、过时的 `MEMORY.md` 索引条目、多个 Agent 框架并存导致的重复规则（`AGENTS.md` + `CLAUDE.md` + `GEMINI.md`）、冗长的 Skill 触发描述，以及悄悄向对话注入文本的 Hooks。每多出一个无用字节，都会在**每一轮对话中持续消耗 Token**并稀释模型注意力。
+Claude Code、Codex 这类工具用久了，**每次对话都会自动加载的文件**很容易越堆越多：`CLAUDE.md` 里早就做完的任务约定、`MEMORY.md` 里过期的记忆索引、同一个项目里 `AGENTS.md` 和 `CLAUDE.md` 来回写重复的规则、越来越长的 Skill 触发描述，还有自己都快忘了的上下文注入 Hook。
 
-**Prune** 通过**先快照、再取证、单一事实源（SSOT）收敛**的闭环流程，把项目级或全局级的常驻上下文精准修剪至“当前仍然生效”的最小集合。
+这些东西只要还在自动加载，就会在**每一轮对话里白白烧 Token**，还会干扰模型对当前真正规则的判断。
 
-### 🎯 五大核心原则
+**Prune** 就是用来定期做“上下文大扫除”的：它会先完整备份，再逐条核对哪些内容还活着、哪些早就过时或重复，最后只留下当下真正有用的部分。
 
-1. **修改前必全量快照**：在改动任何一行内容之前，将所有纳入范围的文件与配置完整备份至带日期的快照目录（`snap-prune-<YYYYMMDD>/`），随时一键回滚。
-2. **逐条引证的裁决机制**：每一项 `TRIM`、`MERGE`、`ARCHIVE`、`DELETE` 裁决都必须引用原文件精确文本作为依据；用户的授权决策、安全、身份、预算与资源硬约束受严格保护。
-3. **跨工具单一事实源（SSOT）**：当仓库中同时存在 `AGENTS.md`、`CLAUDE.md`、`GEMINI.md` 等兄弟指令文件时，统一纳入审计并收敛重复规则，告别多份文档互相漂移。
-4. **仅限手动显式触发**：内置 `disable-model-invocation: true`，仅在用户主动输入 `/prune` 时执行，绝不会在任务途中被模型误触发。
-5. **自动校验与未提交 Diff**：修剪后校验所有记忆链接、Hook 脚本存在性、JSON/TOML/YAML 语法与字节前后对比，并将 Git 变更保持在未提交状态供人工复核。
+### 🛡️ 设计得很克制、很安全
 
----
-
-## 📦 审计覆盖范围（四大常驻类别）
-
-| 类别 | 典型文件与配置 | 影响 |
-|:---|:---|:---|
-| **1. 指令与规则文件** | `AGENTS.md`、`CLAUDE.md`、`CLAUDE.local.md`、`GEMINI.md`、`.cursorrules`、`.agents/rules/*.md` | 无条件 / `always_on` 规则会在每次会话启动或每轮对话中全量加载。 |
-| **2. 自动加载记忆** | `MEMORY.md` 索引及关联的 `memory/*.md` 文件 | 索引行每轮自动加载；已完结或过期条目会挤占有效记忆召回槽位。 |
-| **3. Skill 与子 Agent 指针** | `skills/*/SKILL.md`、`agents/*.md` 头部的 `description` | 模型自动调用型技能的描述会常驻上下文；纯手动技能应设为仅用户触发。 |
-| **4. 上下文注入 Hooks 与插件** | `SessionStart`、`UserPromptSubmit`、`PreCompact`、`additionalContext` 等钩子及启用插件 | 生命周期钩子会在后台注入隐藏文本；Prune 会直接运行或读取脚本测量真实字节开销。 |
+- **动手前先全量备份**：修改任何一行之前，先把所有涉及的文件和配置完整复制到带日期的快照目录（`snap-prune-<YYYYMMDD>/`），随时能恢复。
+- **每条改动都有原文依据**：任何删减、合并或归档都必须引用原文件里的具体句子；用户的授权决策、安全规范、身份设定、预算上限和资源约定会受到保护，不会误删。
+- **跨工具去重不打架**：如果仓库里同时放了 `AGENTS.md`、`CLAUDE.md`、`GEMINI.md`，Prune 会放在一起审查，把共同规则收敛到同一处，各自只保留真正不同的补充。
+- **只由你手动触发**：配置了 `disable-model-invocation: true`，只有你主动输入 `/prune` 才会运行，模型不会在干活途中擅自跑去删你的规则。
+- **改完自动校验并留出 Diff**：修剪后会检查记忆链接是否有效、Hook 脚本还在不在、JSON/TOML/YAML 语法正不正确，并在 Git 里保留未提交的改动，方便你直接 `git diff` 复核。
 
 ---
 
-## 🔀 双模式与跨 Harness 精准路由
+## 📦 它会清理哪些东西？
 
-Prune 在第 1 步读取 [`HARNESSES.md`](HARNESSES.md) 映射表，自动识别当前运行的 AI 编码工具及其路径、Hooks、插件与快照目录：
+Prune 专门盯着四类“每轮都会偷偷占上下文”的东西：
 
-| 命令 | 模式 | 行为说明 |
+| 类别 | 常见文件 / 配置 | 为什么会越积越重 |
 |:---|:---|:---|
-| `/prune` | **项目模式（默认）** | 自动检测当前 Harness，并联动扫描仓库内共存的兄弟指令文件（`AGENTS.md`、`CLAUDE.md`、`GEMINI.md` 等）进行跨文件去重；全局配置文件保持只读不动。 |
-| `/prune <harness>` | **项目模式（指定工具）** | 严格限定只审计当前项目下指定工具（如 `claude`、`codex`、`agy`、`cursor`）的文件。 |
-| `/prune all` | **项目模式（全量扫盘）** | 全面扫描当前工作区内检测到的所有 Harness 配置。 |
-| `/prune global` | **全局模式（当前工具）** | 审计当前 Harness 的用户级配置（含 `~/.agents/skills/`）。将项目专属规则下沉回对应项目文档，并列出磁盘中残留的旧版插件缓存。 |
-| `/prune global all` | **全局模式（全量工具）** | 跨所有已安装 Harness 审计用户级常驻配置；上游插件源码与内置技能保持只读。 |
+| **1. 指令与规则文件** | `AGENTS.md`、`CLAUDE.md`、`CLAUDE.local.md`、`GEMINI.md`、`.cursorrules`、`.agents/rules/*.md` | 无条件或 `always_on` 的规则每次启动都会加载，旧阶段的规范往往忘了删。 |
+| **2. 自动加载的记忆** | `MEMORY.md` 索引及关联的 `memory/*.md` | 索引行每轮都会进上下文，已完结的事项会占掉真正有用记忆的位置。 |
+| **3. Skill 与子 Agent 描述** | `skills/*/SKILL.md`、`agents/*.md` 头部的 `description` | 允许模型自动调用的描述会常驻上下文；纯手动触发的技能其实没必要占这块空间。 |
+| **4. 注入上下文的 Hook 与插件** | `SessionStart`、`UserPromptSubmit`、`PreCompact`、`additionalContext` 及已启用插件 | 不少 Hook 会在后台往对话里塞文本；Prune 会实际运行或读取脚本，算清楚到底注入了多少字节。 |
+
+---
+
+## 🔀 两种用法：只清当前项目 vs 清理全局配置
+
+Prune 会对照 [`HARNESSES.md`](HARNESSES.md) 自动找到对应工具的配置路径、Hook、插件和快照目录：
+
+| 命令 | 清理范围 | 具体会做什么 |
+|:---|:---|:---|
+| `/prune` | **当前项目（默认）** | 自动识别你正在用的工具，并顺带把同仓库里的兄弟规则文件（`AGENTS.md`、`CLAUDE.md`、`GEMINI.md` 等）一起检查去重；不会改动全局配置。 |
+| `/prune <工具名>` | **当前项目（指定工具）** | 只清理指定工具在当前项目下的配置（如 `claude`、`codex`、`agy`、`cursor`）。 |
+| `/prune all` | **当前项目（全部工具）** | 把当前项目里能找到的所有 AI 工具配置一次扫完。 |
+| `/prune global` | **全局用户配置（当前工具）** | 清理当前工具的用户级目录（包含 `~/.agents/skills/`）。把混在全局里的项目专用规则挪回对应项目，并顺便列出磁盘里残留的旧版插件缓存。 |
+| `/prune global all` | **全局用户配置（全部工具）** | 一次性检查本机所有已安装工具的全局配置；上游插件源码和内置技能保持只读，不乱动。 |
 
 <details>
-<summary><b>🗺️ 支持的 Harness 与发现路径总览</b></summary>
+<summary><b>🗺️ 支持的工具与扫描位置一览</b></summary>
 
-- **跨 Agent 共享层 (`.agents/`)**：`AGENTS.md`、`.agents/rules/*.md`、`.agents/skills/*/SKILL.md`、`~/.agents/skills/*/SKILL.md`
-- **Claude Code (`claude`)**：`CLAUDE.md`、`CLAUDE.local.md`、`.claude/rules/*.md`、`~/.claude/projects/<slug>/memory/`、`.claude/agents/*.md`、`.claude/skills/*/SKILL.md`、`.claude/settings*.json` Hooks 与插件
+- **跨工具共享层 (`.agents/`)**：`AGENTS.md`、`.agents/rules/*.md`、`.agents/skills/*/SKILL.md`、`~/.agents/skills/*/SKILL.md`
+- **Claude Code (`claude`)**：`CLAUDE.md`、`CLAUDE.local.md`、`.claude/rules/*.md`、`~/.claude/projects/<slug>/memory/`、`.claude/agents/*.md`、`.claude/skills/*/SKILL.md`、`.claude/settings*.json`
 - **OpenAI Codex (`codex`)**：`AGENTS.md`、`AGENTS.override.md`、`.codex/skills/*/SKILL.md`、`.codex/config.toml`、`~/.codex/rules/*`、`~/.codex/plugins/`
 - **Antigravity / Gemini CLI (`agy`, `gemini`)**：`GEMINI.md`、`AGENTS.md`、`.agents/`（`.agent/`、`_agents/`、`_agent/`）、`~/.gemini/GEMINI.md`、`~/.gemini/config/`、`~/.gemini/antigravity-cli/settings.json`
-- **其他工具自动发现**：**Cursor** (`.cursorrules`、`.cursor/rules/*.mdc`)、**GitHub Copilot** (`.github/copilot-instructions.md`、`.github/instructions/*.instructions.md`)、**Windsurf** (`.windsurfrules`、`.windsurf/rules/*.md`)、**OpenCode** (`opencode.json`、`~/.config/opencode/AGENTS.md`)
+- **其他常见工具（检测到时自动纳入）**：**Cursor** (`.cursorrules`、`.cursor/rules/*.mdc`)、**GitHub Copilot** (`.github/copilot-instructions.md`、`.github/instructions/*.instructions.md`)、**Windsurf** (`.windsurfrules`、`.windsurf/rules/*.md`)、**OpenCode** (`opencode.json`、`~/.config/opencode/AGENTS.md`)
 
 </details>
 
 ---
 
-## 🔄 六步闭环治理流水线
+## 🔄 清理流程是怎么走的？
 
 <p align="center">
-  <img src="assets/workflow.svg" alt="Prune 六步闭环流程图" width="100%" />
+  <img src="assets/workflow.svg" alt="Prune 六步清理流程" width="100%" />
 </p>
 
-### ⚖️ 五种审计裁决（Verdicts）
+审查时，每一条内容都会拿到一个明确的结论：
 
-| 裁决 | 判定标准 | 执行动作 |
+| 结论 | 什么时候给这个结论 | 会怎么处理 |
 |:---:|:---|:---|
-| **`KEEP`** | 当前有效、内容唯一且能真实改变模型默认行为 | 完整保留（所有 **Protected** 用户授权、安全、身份、预算及资源约束默认受保护）。 |
-| **`TRIM`** | 仍然有效但表述冗长或部分过时 | 给出精确替换文本，压缩指针并把核心触发词前置（Front-load）。 |
-| **`MERGE`** | 与其他条目重复（含跨 Harness 兄弟文件重复） | 合并收敛至单一权威目标文件，移除冗余副本。 |
-| **`ARCHIVE`** | 仍有参考价值的历史资料（论文、审计、复盘），无需每轮加载 | 保留磁盘原文件，仅从常驻加载索引（如 `MEMORY.md`）中移除入口行。 |
-| **`DELETE`** | 已完成任务、被推翻的旧决策、错误事实、可即时查询的环境缓存或模型默认已知的废话 | 在确认快照完整后彻底清理。 |
+| **`KEEP`** | 现在依然有效、没有重复，且能真实约束模型行为 | 原样保留（用户的授权、安全、身份、预算等受保护规则都会保留）。 |
+| **`TRIM`** | 还有用，但写得太啰嗦或部分内容已经过时 | 给出更精炼的替换版本，把关键触发词放到最前面。 |
+| **`MERGE`** | 和别处写重了（包括不同工具的规则文件之间） | 合并到同一份主文件里，删掉多余副本。 |
+| **`ARCHIVE`** | 属于有价值的参考资料（论文、审计、复盘），但没必要每次对话都加载 | 文件原封不动留在硬盘上，只把 `MEMORY.md` 里的自动加载索引行撤掉。 |
+| **`DELETE`** | 已完成的任务、被推翻的决定、写错的信息、可随时查的环境缓存或废话 | 确认已进入快照后直接清理。 |
 
-> 💡 **大规模记忆并发审计**：当记忆文件超过 ~25 个且当前 Harness 支持子 Agent 时，第 3 步会自动分片派发多个只读子 Agent（每批约 20–25 个记忆文件 + 1 个文档审计员）并行返回结构化裁决。
+> 💡 **记忆文件很多也能跑得快**：如果记忆文件超过约 25 个且当前工具支持子 Agent，第 3 步会自动拆成多个只读子 Agent 并行审查（每批约 20–25 个文件 + 1 个专门看文档）。
 
 ---
 
 ## 🚀 快速上手
 
-### 1. 洁净安装（通过 `bunx` 或 `npx`）
+### 1. 一行命令洁净安装（`bunx` 或 `npx`）
 
-一行命令直接安装至本地技能目录，零冗余（不附带 `.git` 或文档杂项）：
+直接把所需文件放进你的 skills 目录，不会留下 `.git` 或无关文档：
 
 **使用 `bunx`（推荐）：**
 ```bash
 bunx github:wray-lee/prune
 ```
 
-**或使用 `npx`：**
+**或者用 `npx`：**
 ```bash
 npx github:wray-lee/prune
 ```
 
 <details>
-<summary><b>多 Harness 安装与自定义路径参数</b></summary>
+<summary><b>安装到其他工具或指定目录</b></summary>
 
 ```bash
 # 安装到 OpenAI Codex (~/.codex/skills/prune)
@@ -124,51 +128,51 @@ bunx github:wray-lee/prune --harness codex
 # 安装到 Antigravity / Gemini CLI (~/.gemini/config/skills/prune)
 bunx github:wray-lee/prune --harness agy
 
-# 安装到跨 Agent 共享目录 (~/.agents/skills/prune)
+# 安装到跨工具共享目录 (~/.agents/skills/prune)
 bunx github:wray-lee/prune --harness agents
 
-# 一次性安装到 Claude Code、Codex、Antigravity 与 .agents/
+# 一次性安装到上面全部 4 个位置
 bunx github:wray-lee/prune --harness all
 
-# 指定自定义安装目录
+# 安装到自定义目录
 bunx github:wray-lee/prune --path /custom/path/to/skills/prune
 ```
 </details>
 
-随后在 Claude Code 中重载插件（或重启你的编程工具会话）：
+装好后在 Claude Code 里重载一下插件（或重启会话）：
 
 ```
 /reload-plugins
 ```
 
-### 2. 使用方法
+### 2. 日常使用
 
 ```bash
-# 审计并精简当前项目（自动识别当前 Harness 及兄弟规则文件）
+# 清理当前项目（自动识别当前工具，并顺带去重兄弟规则文件）
 /prune
 
-# 全量扫描当前项目下的所有 Harness 配置
+# 一次清理当前项目下的所有工具配置
 /prune all
 
-# 审计并精简当前 Harness 的全局用户级配置
+# 清理当前工具的全局用户配置
 /prune global
 
-# 仅审计并精简 Claude Code 的全局配置
+# 只清理 Claude Code 的全局配置
 /prune global claude
 ```
 
 ---
 
-## 📁 仓库结构
+## 📁 仓库里有什么？
 
 ```
 prune/
-├── SKILL.md              # 六步修剪协议与五级裁决规范
-├── HARNESSES.md          # 跨 Harness 路径、Hooks、插件与快照根目录映射表
-├── install.js            # 支持多 Harness 的洁净安装脚本（bunx / npx 入口）
-├── package.json          # CLI 可执行配置
+├── SKILL.md              # 6 步清理流程与判断标准
+├── HARNESSES.md          # 各 AI 编程工具的路径、Hook、插件与快照位置表
+├── install.js            # bunx / npx 多工具安装脚本
+├── package.json          # CLI 入口配置
 ├── LICENSE               # MIT 开源协议
-├── assets/               # 架构与流水线矢量 SVG 图表
+├── assets/               # 架构图与流程图
 │   ├── architecture.svg
 │   └── workflow.svg
 ├── README.md             # English documentation
@@ -178,10 +182,10 @@ prune/
 
 ---
 
-## 📝 使用提示
+## 📝 补充说明
 
-- **与 `writing-for-agents` 联动**：如果环境中已安装 `writing-for-agents` 技能，Prune 会在审计阶段自动应用其提示词精简规范（单一事实源、去除无意义规则、清理沉积物、短指针）。
-- **即时可逆报告**：每次运行结束都会使用你的语言输出逐项及总计的前后字节对比表、变更摘要、受保护项说明以及精确的快照恢复路径。
+- **配合 `writing-for-agents`**：如果你装了 `writing-for-agents`，Prune 会在审查阶段自动套用它的精简写作规范（单一事实源、去除空话与历史沉淀、短指针写法）。
+- **随时一键还原**：每次跑完都会用你的语言输出各文件前后的字节数对比表、改动摘要，以及精确的快照路径（`<project>/tmp/snap-prune-<YYYYMMDD>/` 或 `~/.agents/tmp/snap-prune-<YYYYMMDD>/`），不满意随时回滚。
 
 ---
 
@@ -190,5 +194,5 @@ prune/
 基于 [MIT License](LICENSE) 开源。
 
 <div align="center">
-<sub>专为 <a href="https://docs.anthropic.com/en/docs/claude-code">Claude Code</a>、<a href="https://github.com/openai/codex">Codex</a> 与 <a href="https://geminicli.com">Antigravity / Gemini CLI</a> 打造 · 轻装上阵，精准召回 ✂️</sub>
+<sub>适用于 <a href="https://docs.anthropic.com/en/docs/claude-code">Claude Code</a>、<a href="https://github.com/openai/codex">Codex</a> 与 <a href="https://geminicli.com">Antigravity / Gemini CLI</a> · 让上下文保持轻快精准 ✂️</sub>
 </div>
