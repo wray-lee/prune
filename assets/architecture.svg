@@ -1,200 +1,202 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="100%" height="100%">
   <defs>
-    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0b0f19" />
-      <stop offset="50%" stop-color="#0f172a" />
-      <stop offset="100%" stop-color="#080c14" />
-    </linearGradient>
-    <linearGradient id="card-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.9" />
-      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.95" />
-    </linearGradient>
-    <linearGradient id="engine-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0f172a" />
-      <stop offset="50%" stop-color="#1e1b4b" />
-      <stop offset="100%" stop-color="#082f49" />
-    </linearGradient>
-
-    <filter id="glow-indigo" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#6366f1" flood-opacity="0.35" />
-    </filter>
-    <filter id="glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0ea5e9" flood-opacity="0.25" />
-    </filter>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="0.8" fill="#27272a" />
+    </pattern>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#52525b" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#818cf8" />
+    </marker>
   </defs>
 
   <style>
-    .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; }
-    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    .title { font-weight: 700; fill: #ffffff; }
-    .subtitle { font-weight: 400; fill: #94a3b8; font-size: 11px; }
-    .pill { font-weight: 600; font-size: 10.5px; }
-    .verdict-title { font-weight: 700; font-size: 12.5px; }
-    .verdict-desc { font-size: 10.5px; fill: #cbd5e1; }
+    .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .kicker { font-size: 10px; font-weight: 600; fill: #71717a; letter-spacing: 0.08em; }
+    .h1 { font-size: 14px; font-weight: 600; fill: #fafafa; }
+    .h2 { font-size: 12.5px; font-weight: 600; fill: #f4f4f5; }
+    .body { font-size: 11px; font-weight: 400; fill: #a1a1aa; }
+    .code { font-size: 10.5px; font-weight: 500; fill: #d4d4d8; }
+    .tag { font-size: 10px; font-weight: 500; fill: #a1a1aa; }
   </style>
 
-  <!-- Outer Canvas -->
-  <rect width="900" height="520" rx="16" fill="url(#bg-grad)" stroke="#334155" stroke-width="1.5" />
+  <!-- Canvas -->
+  <rect width="900" height="500" rx="12" fill="#09090b" stroke="#27272a" stroke-width="1" />
+  <rect x="1" y="1" width="898" height="498" rx="11" fill="url(#dot-grid)" opacity="0.65" />
 
-  <!-- Subtle Grid -->
-  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
-    <line x1="0" y1="130" x2="900" y2="130" />
-    <line x1="0" y1="260" x2="900" y2="260" />
-    <line x1="0" y1="390" x2="900" y2="390" />
-    <line x1="180" y1="0" x2="180" y2="520" />
-    <line x1="360" y1="0" x2="360" y2="520" />
-    <line x1="540" y1="0" x2="540" y2="520" />
-    <line x1="720" y1="0" x2="720" y2="520" />
-  </g>
+  <!-- Top Header -->
+  <text x="36" y="34" class="mono kicker">PRUNE · ALWAYS-LOADED CONTEXT ARCHITECTURE</text>
+  <line x1="36" y1="46" x2="864" y2="46" stroke="#18181b" stroke-width="1" />
 
-  <!-- Section Label Top -->
-  <text x="450" y="26" class="font-sans" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle" letter-spacing="1.5">4 ALWAYS-LOADED CONTEXT CATEGORIES IN SCOPE</text>
-
-  <!-- ==================== TOP 4 INPUT CATEGORIES ==================== -->
+  <!-- ==================== ROW 1: 4 INPUT CATEGORIES ==================== -->
   <!-- Card 1: Rules & Docs -->
-  <g transform="translate(40, 42)" filter="url(#glow-cyan)">
-    <rect width="193" height="106" rx="10" fill="url(#card-grad)" stroke="#38bdf8" stroke-width="1.4" />
-    <text x="14" y="26" class="font-sans title" font-size="13.5">📄 Rules &amp; Docs</text>
-    <text x="14" y="46" class="font-mono" font-size="10.5" fill="#7dd3fc">AGENTS.md / CLAUDE.md</text>
-    <text x="14" y="63" class="font-mono" font-size="10.5" fill="#7dd3fc">GEMINI.md / .cursorrules</text>
-    <text x="14" y="84" class="font-sans subtitle">Unconditional &amp; always_on</text>
-    <text x="14" y="97" class="font-sans subtitle">sibling harness rule files</text>
+  <g transform="translate(36, 62)">
+    <rect width="195" height="96" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <g transform="translate(14, 15)" fill="none" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 1H3a1.5 1.5 0 0 0-1.5 1.5v11A1.5 1.5 0 0 0 3 15h8a1.5 1.5 0 0 0 1.5-1.5V4.5L9 1z" />
+      <path d="M9 1v3.5h3.5" />
+    </g>
+    <text x="34" y="27" class="sans h2">Rules &amp; Docs</text>
+    <text x="14" y="49" class="mono code">AGENTS.md · CLAUDE.md</text>
+    <text x="14" y="65" class="mono code" fill="#71717a">GEMINI.md · .cursorrules</text>
+    <text x="14" y="83" class="sans body">Always-loaded instructions</text>
   </g>
 
   <!-- Card 2: Auto-Memory -->
-  <g transform="translate(249, 42)" filter="url(#glow-cyan)">
-    <rect width="193" height="106" rx="10" fill="url(#card-grad)" stroke="#818cf8" stroke-width="1.4" />
-    <text x="14" y="26" class="font-sans title" font-size="13.5">🧠 Auto-Memory</text>
-    <text x="14" y="46" class="font-mono" font-size="10.5" fill="#a5b4fc">MEMORY.md (Index)</text>
-    <text x="14" y="63" class="font-mono" font-size="10.5" fill="#a5b4fc">memory/*.md</text>
-    <text x="14" y="84" class="font-sans subtitle">Session-loaded index lines</text>
-    <text x="14" y="97" class="font-sans subtitle">&amp; linked memory bodies</text>
+  <g transform="translate(247, 62)">
+    <rect width="195" height="96" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <g transform="translate(14, 15)" fill="none" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="7.5" cy="3.5" rx="5.5" ry="2.2" />
+      <path d="M2 3.5v4.5c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2V3.5" />
+      <path d="M2 8v4.5c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2V8" />
+    </g>
+    <text x="34" y="27" class="sans h2">Auto-Memory</text>
+    <text x="14" y="49" class="mono code">MEMORY.md (index)</text>
+    <text x="14" y="65" class="mono code" fill="#71717a">memory/*.md</text>
+    <text x="14" y="83" class="sans body">Session-loaded index lines</text>
   </g>
 
-  <!-- Card 3: Skill & Agent Pointers -->
-  <g transform="translate(458, 42)" filter="url(#glow-cyan)">
-    <rect width="193" height="106" rx="10" fill="url(#card-grad)" stroke="#a855f7" stroke-width="1.4" />
-    <text x="14" y="26" class="font-sans title" font-size="13.5">⚡ Skill Pointers</text>
-    <text x="14" y="46" class="font-mono" font-size="10.5" fill="#d8b4fe">skills/*/SKILL.md</text>
-    <text x="14" y="63" class="font-mono" font-size="10.5" fill="#d8b4fe">agents/*.md frontmatter</text>
-    <text x="14" y="84" class="font-sans subtitle">Model-invoked trigger</text>
-    <text x="14" y="97" class="font-sans subtitle">descriptions loaded every turn</text>
+  <!-- Card 3: Skill Pointers -->
+  <g transform="translate(458, 62)">
+    <rect width="195" height="96" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <g transform="translate(14, 15)" fill="none" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7.5 1.5L13 4.7v6.6l-5.5 3.2L2 11.3V4.7L7.5 1.5z" />
+      <path d="M7.5 8v6.5M13 4.7L7.5 8 2 4.7" />
+    </g>
+    <text x="34" y="27" class="sans h2">Skill &amp; Agent Pointers</text>
+    <text x="14" y="49" class="mono code">skills/*/SKILL.md</text>
+    <text x="14" y="65" class="mono code" fill="#71717a">agents/*.md frontmatter</text>
+    <text x="14" y="83" class="sans body">Model-invoked descriptions</text>
   </g>
 
   <!-- Card 4: Context Hooks -->
-  <g transform="translate(667, 42)" filter="url(#glow-cyan)">
-    <rect width="193" height="106" rx="10" fill="url(#card-grad)" stroke="#f59e0b" stroke-width="1.4" />
-    <text x="14" y="26" class="font-sans title" font-size="13.5">🪝 Context Hooks</text>
-    <text x="14" y="46" class="font-mono" font-size="10.5" fill="#fcd34d">SessionStart / PreCompact</text>
-    <text x="14" y="63" class="font-mono" font-size="10.5" fill="#fcd34d">UserPromptSubmit / Plugins</text>
-    <text x="14" y="84" class="font-sans subtitle">Measured injected payload</text>
-    <text x="14" y="97" class="font-sans subtitle">&amp; enabled plugin bloat</text>
+  <g transform="translate(669, 62)">
+    <rect width="195" height="96" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <g transform="translate(14, 15)" fill="none" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 4.5l4 3.5-4 3.5M8.5 11.5h4.5" />
+      <rect x="1" y="1.5" width="13" height="12" rx="2" />
+    </g>
+    <text x="34" y="27" class="sans h2">Hooks &amp; Plugins</text>
+    <text x="14" y="49" class="mono code">SessionStart · PreCompact</text>
+    <text x="14" y="65" class="mono code" fill="#71717a">UserPromptSubmit</text>
+    <text x="14" y="83" class="sans body">Measured injected payload</text>
   </g>
 
   <!-- Converging Connectors -->
-  <path d="M 136 148 L 136 168 Q 136 178 148 178 L 438 178 Q 450 178 450 188 L 450 198" fill="none" stroke="#38bdf8" stroke-width="1.8" opacity="0.7" />
-  <path d="M 345 148 L 345 168 Q 345 178 357 178 L 438 178 Q 450 178 450 188" fill="none" stroke="#818cf8" stroke-width="1.8" opacity="0.7" />
-  <path d="M 554 148 L 554 168 Q 554 178 542 178 L 462 178 Q 450 178 450 188" fill="none" stroke="#a855f7" stroke-width="1.8" opacity="0.7" />
-  <path d="M 763 148 L 763 168 Q 763 178 751 178 L 462 178 Q 450 178 450 188" fill="none" stroke="#f59e0b" stroke-width="1.8" opacity="0.7" />
-  <polygon points="450,202 445,193 455,193" fill="#818cf8" />
+  <path d="M 133 158 L 133 176 L 450 176 L 450 198" fill="none" stroke="#3f3f46" stroke-width="1.25" />
+  <path d="M 344 158 L 344 176 L 450 176" fill="none" stroke="#3f3f46" stroke-width="1.25" />
+  <path d="M 555 158 L 555 176 L 450 176" fill="none" stroke="#3f3f46" stroke-width="1.25" />
+  <path d="M 766 158 L 766 176 L 450 176" fill="none" stroke="#3f3f46" stroke-width="1.25" />
+  <line x1="450" y1="176" x2="450" y2="198" stroke="#818cf8" stroke-width="1.4" marker-end="url(#arrow-accent)" />
 
-  <!-- ==================== CENTER PRUNE ENGINE ==================== -->
-  <g transform="translate(80, 204)" filter="url(#glow-indigo)">
-    <rect width="740" height="122" rx="14" fill="url(#engine-grad)" stroke="#6366f1" stroke-width="2" />
+  <!-- ==================== ROW 2: PRUNE ENGINE ==================== -->
+  <g transform="translate(80, 202)">
+    <rect width="740" height="114" rx="10" fill="#18181b" stroke="#3f3f46" stroke-width="1" />
+    <rect x="0" y="12" width="2.5" height="90" rx="1.25" fill="#818cf8" />
 
-    <!-- Header Row -->
-    <rect x="20" y="16" width="38" height="38" rx="9" fill="#312e81" stroke="#818cf8" stroke-width="1.2" />
-    <text x="39" y="42" font-size="20" text-anchor="middle">✂️</text>
+    <!-- Engine Title -->
+    <g transform="translate(22, 18)" fill="none" stroke="#e4e4e7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="5" cy="5" r="2.5" />
+      <circle cx="5" cy="13" r="2.5" />
+      <path d="M16 3L7 11.2M11.5 10.5L16 14M7 6.8l2.2 2" />
+    </g>
+    <text x="48" y="31" class="sans h1">Prune Audit &amp; Single-Source-of-Truth Engine</text>
+    <text x="48" y="49" class="sans body">Auto-detects active harness · Parallel subagent sharding (&gt;25 memory files) · Evidence-quoted verdicts</text>
 
-    <text x="70" y="33" class="font-sans title" font-size="16">Prune Audit &amp; Single-Source-of-Truth Engine</text>
-    <text x="70" y="51" class="font-sans subtitle" fill="#cbd5e1">Auto-detects active harness • Parallel subagent batching (&gt;25 files) • Evidence-quoted verdicts</text>
+    <!-- Snapshot Badge (right aligned, refined hairline) -->
+    <rect x="526" y="18" width="194" height="24" rx="5" fill="#09090b" stroke="#27272a" stroke-width="1" />
+    <circle cx="539" cy="30" r="3" fill="#34d399" />
+    <text x="550" y="34" class="mono tag" fill="#d4d4d8">snap-prune-&lt;YYYYMMDD&gt;</text>
 
-    <!-- Safety Badge -->
-    <rect x="526" y="16" width="194" height="24" rx="12" fill="#1e1b4b" stroke="#22c55e" stroke-width="1.2" />
-    <text x="623" y="32" class="font-mono pill" fill="#86efac" text-anchor="middle">📸 Snapshot Before Edit</text>
+    <!-- Divider -->
+    <line x1="22" y1="66" x2="718" y2="66" stroke="#27272a" stroke-width="1" />
 
-    <!-- Harness Pills Row -->
-    <rect x="20" y="72" width="106" height="24" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1" />
-    <text x="73" y="88" class="font-mono pill" fill="#7dd3fc" text-anchor="middle">Claude Code</text>
+    <!-- Supported Harnesses Strip -->
+    <text x="22" y="92" class="mono kicker">HARNESSES</text>
 
-    <rect x="134" y="72" width="110" height="24" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="1" />
-    <text x="189" y="88" class="font-mono pill" fill="#6ee7b7" text-anchor="middle">OpenAI Codex</text>
+    <rect x="108" y="76" width="96" height="24" rx="5" fill="#09090b" stroke="#27272a" stroke-width="1" />
+    <text x="156" y="92" class="mono tag" fill="#e4e4e7" text-anchor="middle">Claude Code</text>
 
-    <rect x="252" y="72" width="144" height="24" rx="6" fill="#0f172a" stroke="#a855f7" stroke-width="1" />
-    <text x="324" y="88" class="font-mono pill" fill="#d8b4fe" text-anchor="middle">Antigravity / Gemini</text>
+    <rect x="212" y="76" width="102" height="24" rx="5" fill="#09090b" stroke="#27272a" stroke-width="1" />
+    <text x="263" y="92" class="mono tag" fill="#e4e4e7" text-anchor="middle">OpenAI Codex</text>
 
-    <rect x="404" y="72" width="174" height="24" rx="6" fill="#0f172a" stroke="#64748b" stroke-width="1" />
-    <text x="491" y="88" class="font-mono pill" fill="#cbd5e1" text-anchor="middle">Cursor · Copilot · Windsurf</text>
+    <rect x="322" y="76" width="136" height="24" rx="5" fill="#09090b" stroke="#27272a" stroke-width="1" />
+    <text x="390" y="92" class="mono tag" fill="#e4e4e7" text-anchor="middle">Antigravity / Gemini</text>
 
-    <rect x="586" y="72" width="134" height="24" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="1" />
-    <text x="653" y="88" class="font-mono pill" fill="#fde68a" text-anchor="middle">Shared .agents/</text>
+    <rect x="466" y="76" width="144" height="24" rx="5" fill="#09090b" stroke="#27272a" stroke-width="1" />
+    <text x="538" y="92" class="mono tag" fill="#a1a1aa" text-anchor="middle">Cursor · Copilot · OpenCode</text>
+
+    <rect x="618" y="76" width="100" height="24" rx="5" fill="#09090b" stroke="#27272a" stroke-width="1" />
+    <text x="668" y="92" class="mono tag" fill="#a1a1aa" text-anchor="middle">Shared .agents/</text>
   </g>
 
-  <!-- Diverging Connectors to 5 Verdicts -->
-  <line x1="450" y1="326" x2="450" y2="344" stroke="#818cf8" stroke-width="1.8" />
-  <line x1="117" y1="344" x2="783" y2="344" stroke="#475569" stroke-width="1.8" />
-  <line x1="117" y1="344" x2="117" y2="366" stroke="#10b981" stroke-width="1.8" />
-  <line x1="283.5" y1="344" x2="283.5" y2="366" stroke="#0ea5e9" stroke-width="1.8" />
-  <line x1="450" y1="344" x2="450" y2="366" stroke="#8b5cf6" stroke-width="1.8" />
-  <line x1="616.5" y1="344" x2="616.5" y2="366" stroke="#f59e0b" stroke-width="1.8" />
-  <line x1="783" y1="344" x2="783" y2="366" stroke="#f43f5e" stroke-width="1.8" />
+  <!-- Diverging Connectors -->
+  <line x1="450" y1="316" x2="450" y2="334" stroke="#52525b" stroke-width="1.25" />
+  <line x1="113" y1="334" x2="787" y2="334" stroke="#3f3f46" stroke-width="1.25" />
+  <line x1="113" y1="334" x2="113" y2="352" stroke="#52525b" stroke-width="1.25" marker-end="url(#arrow-muted)" />
+  <line x1="281.5" y1="334" x2="281.5" y2="352" stroke="#52525b" stroke-width="1.25" marker-end="url(#arrow-muted)" />
+  <line x1="450" y1="334" x2="450" y2="352" stroke="#52525b" stroke-width="1.25" marker-end="url(#arrow-muted)" />
+  <line x1="618.5" y1="334" x2="618.5" y2="352" stroke="#52525b" stroke-width="1.25" marker-end="url(#arrow-muted)" />
+  <line x1="787" y1="334" x2="787" y2="352" stroke="#52525b" stroke-width="1.25" marker-end="url(#arrow-muted)" />
 
-  <!-- ==================== BOTTOM 5 VERDICTS ==================== -->
+  <!-- ==================== ROW 3: 5 VERDICTS ==================== -->
   <!-- KEEP -->
-  <g transform="translate(40, 368)">
-    <rect width="154" height="118" rx="10" fill="url(#card-grad)" stroke="#10b981" stroke-width="1.5" />
-    <rect x="12" y="12" width="62" height="22" rx="6" fill="#064e3b" />
-    <text x="43" y="27" class="font-mono verdict-title" fill="#34d399" text-anchor="middle">KEEP</text>
-    <text x="12" y="52" class="font-sans verdict-desc">Live, unique rules</text>
-    <text x="12" y="68" class="font-sans verdict-desc">&amp; protected user</text>
-    <text x="12" y="84" class="font-sans verdict-desc">constraints that</text>
-    <text x="12" y="100" class="font-sans verdict-desc">change behavior.</text>
+  <g transform="translate(36, 356)">
+    <rect width="154" height="104" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <circle cx="18" cy="22" r="3.5" fill="#34d399" />
+    <text x="28" y="26" class="mono h2">KEEP</text>
+    <line x1="14" y1="38" x2="140" y2="38" stroke="#1f1f24" stroke-width="1" />
+    <text x="14" y="55" class="sans body">Live, unique rules</text>
+    <text x="14" y="71" class="sans body">&amp; protected user</text>
+    <text x="14" y="87" class="sans body">hard constraints.</text>
   </g>
 
   <!-- TRIM -->
-  <g transform="translate(206.5, 368)">
-    <rect width="154" height="118" rx="10" fill="url(#card-grad)" stroke="#0ea5e9" stroke-width="1.5" />
-    <rect x="12" y="12" width="62" height="22" rx="6" fill="#0c4a6e" />
-    <text x="43" y="27" class="font-mono verdict-title" fill="#38bdf8" text-anchor="middle">TRIM</text>
-    <text x="12" y="52" class="font-sans verdict-desc">Live but wordy or</text>
-    <text x="12" y="68" class="font-sans verdict-desc">partially stale;</text>
-    <text x="12" y="84" class="font-sans verdict-desc">tightened with</text>
-    <text x="12" y="100" class="font-sans verdict-desc">exact replacement.</text>
+  <g transform="translate(204.5, 356)">
+    <rect width="154" height="104" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <circle cx="18" cy="22" r="3.5" fill="#38bdf8" />
+    <text x="28" y="26" class="mono h2">TRIM</text>
+    <line x1="14" y1="38" x2="140" y2="38" stroke="#1f1f24" stroke-width="1" />
+    <text x="14" y="55" class="sans body">Wordy or partially</text>
+    <text x="14" y="71" class="sans body">stale; tightened</text>
+    <text x="14" y="87" class="sans body">with exact text.</text>
   </g>
 
   <!-- MERGE -->
-  <g transform="translate(373, 368)">
-    <rect width="154" height="118" rx="10" fill="url(#card-grad)" stroke="#8b5cf6" stroke-width="1.5" />
-    <rect x="12" y="12" width="68" height="22" rx="6" fill="#3b0764" />
-    <text x="46" y="27" class="font-mono verdict-title" fill="#c084fc" text-anchor="middle">MERGE</text>
-    <text x="12" y="52" class="font-sans verdict-desc">Deduplicates rules</text>
-    <text x="12" y="68" class="font-sans verdict-desc">across sibling docs</text>
-    <text x="12" y="84" class="font-sans verdict-desc">(e.g. AGENTS.md</text>
-    <text x="12" y="100" class="font-sans verdict-desc">&amp; CLAUDE.md).</text>
+  <g transform="translate(373, 356)">
+    <rect width="154" height="104" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <circle cx="18" cy="22" r="3.5" fill="#818cf8" />
+    <text x="28" y="26" class="mono h2">MERGE</text>
+    <line x1="14" y1="38" x2="140" y2="38" stroke="#1f1f24" stroke-width="1" />
+    <text x="14" y="55" class="sans body">Consolidates rules</text>
+    <text x="14" y="71" class="sans body">across sibling docs</text>
+    <text x="14" y="87" class="sans body">(AGENTS / CLAUDE).</text>
   </g>
 
   <!-- ARCHIVE -->
-  <g transform="translate(539.5, 368)">
-    <rect width="154" height="118" rx="10" fill="url(#card-grad)" stroke="#f59e0b" stroke-width="1.5" />
-    <rect x="12" y="12" width="80" height="22" rx="6" fill="#451a03" />
-    <text x="52" y="27" class="font-mono verdict-title" fill="#fbbf24" text-anchor="middle">ARCHIVE</text>
-    <text x="12" y="52" class="font-sans verdict-desc">Keep historical doc</text>
-    <text x="12" y="68" class="font-sans verdict-desc">(audits, papers) on</text>
-    <text x="12" y="84" class="font-sans verdict-desc">disk; drop always-</text>
-    <text x="12" y="100" class="font-sans verdict-desc">loaded index line.</text>
+  <g transform="translate(541.5, 356)">
+    <rect width="154" height="104" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <circle cx="18" cy="22" r="3.5" fill="#fbbf24" />
+    <text x="28" y="26" class="mono h2">ARCHIVE</text>
+    <line x1="14" y1="38" x2="140" y2="38" stroke="#1f1f24" stroke-width="1" />
+    <text x="14" y="55" class="sans body">Keep file on disk;</text>
+    <text x="14" y="71" class="sans body">drop always-loaded</text>
+    <text x="14" y="87" class="sans body">index pointer line.</text>
   </g>
 
   <!-- DELETE -->
-  <g transform="translate(706, 368)">
-    <rect width="154" height="118" rx="10" fill="url(#card-grad)" stroke="#f43f5e" stroke-width="1.5" />
-    <rect x="12" y="12" width="76" height="22" rx="6" fill="#4c0519" />
-    <text x="50" y="27" class="font-mono verdict-title" fill="#fb7185" text-anchor="middle">DELETE</text>
-    <text x="12" y="52" class="font-sans verdict-desc">Finished work, dead</text>
-    <text x="12" y="68" class="font-sans verdict-desc">hooks, wrong facts,</text>
-    <text x="12" y="84" class="font-sans verdict-desc">env cache, or</text>
-    <text x="12" y="100" class="font-sans verdict-desc">default no-ops.</text>
+  <g transform="translate(710, 356)">
+    <rect width="154" height="104" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <circle cx="18" cy="22" r="3.5" fill="#f87171" />
+    <text x="28" y="26" class="mono h2">DELETE</text>
+    <line x1="14" y1="38" x2="140" y2="38" stroke="#1f1f24" stroke-width="1" />
+    <text x="14" y="55" class="sans body">Finished work, dead</text>
+    <text x="14" y="71" class="sans body">hooks, env cache,</text>
+    <text x="14" y="87" class="sans body">or default no-ops.</text>
   </g>
 
-  <!-- Bottom Caption -->
-  <text x="450" y="505" class="font-sans" font-size="11" fill="#64748b" text-anchor="middle">Leaves git working tree uncommitted for review • Verifies syntax, links, and before/after byte sizes</text>
+  <!-- Footer -->
+  <text x="450" y="484" class="mono kicker" text-anchor="middle">DISABLE-MODEL-INVOCATION: TRUE · VERIFIES LINKS &amp; SYNTAX · LEAVES GIT DIFF UNCOMMITTED</text>
 </svg>
