@@ -1,0 +1,14 @@
+{
+  "name": "prune",
+  "version": "1.0.0",
+  "description": "Prune always-loaded agent prompt material (rules, auto-memory, skill pointers, context hooks) across AI coding harnesses",
+  "bin": {
+    "prune": "./install.js"
+  },
+  "files": [
+    "install.js",
+    "SKILL.md",
+    "HARNESSES.md"
+  ],
+  "license": "MIT"
+}

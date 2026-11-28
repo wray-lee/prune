@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#080c14" />
+    </linearGradient>
+    <linearGradient id="card-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="engine-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#1e1b4b" />
+      <stop offset="100%" stop-color="#082f49" />
+    </linearGradient>
+
+    <filter id="glow-indigo" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#6366f1" flood-opacity="0.35" />
+    </filter>
+    <filter id="glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0ea5e9" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <style>
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .title { font-weight: 700; fill: #ffffff; }
+    .subtitle { font-weight: 400; fill: #94a3b8; font-size: 11px; }
+    .pill { font-weight: 600; font-size: 10.5px; }
+    .verdict-title { font-weight: 700; font-size: 12.5px; }
+    .verdict-desc { font-size: 10.5px; fill: #cbd5e1; }
+  </style>
+
+  <!-- Outer Canvas -->
+  <rect width="900" height="520" rx="16" fill="url(#bg-grad)" stroke="#334155" stroke-width="1.5" />
+
+  <!-- Subtle Grid -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="130" x2="900" y2="130" />
+    <line x1="0" y1="260" x2="900" y2="260" />
+    <line x1="0" y1="390" x2="900" y2="390" />
+    <line x1="180" y1="0" x2="180" y2="520" />
+    <line x1="360" y1="0" x2="360" y2="520" />
+    <line x1="540" y1="0" x2="540" y2="520" />
+    <line x1="720" y1="0" x2="720" y2="520" />
+  </g>
+
+  <!-- Section Label Top -->
+  <text x="450" y="26" class="font-sans" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle" letter-spacing="1.5">4 ALWAYS-LOADED CONTEXT CATEGORIES IN SCOPE</text>
+
+  <!-- ==================== TOP 4 INPUT CATEGORIES ==================== -->
+  <!-- Card 1: Rules & Docs -->
+  <g transform="translate(40, 42)" filter="url(#glow-cyan)">
+    <rect width="193" height="106" rx="10" fill="url(#card-grad)" stroke="#38bdf8" stroke-width="1.4" />
+    <text x="14" y="26" class="font-sans title" font-size="13.5">📄 Rules &amp; Docs</text>
+    <text x="14" y="46" class="font-mono" font-size="10.5" fill="#7dd3fc">AGENTS.md / CLAUDE.md</text>
+    <text x="14" y="63" class="font-mono" font-size="10.5" fill="#7dd3fc">GEMINI.md / .cursorrules</text>
+    <text x="14" y="84" class="font-sans subtitle">Unconditional &amp; always_on</text>
+    <text x="14" y="97" class="font-sans subtitle">sibling harness rule files</text>
+  </g>
+
+  <!-- Card 2: Auto-Memory -->
+  <g transform="translate(249, 42)" filter="url(#glow-cyan)">
+    <rect width="193" height="106" rx="10" fill="url(#card-grad)" stroke="#818cf8" stroke-width="1.4" />
+    <text x="14" y="26" class="font-sans title" font-size="13.5">🧠 Auto-Memory</text>
+    <text x="14" y="46" class="font-mono" font-size="10.5" fill="#a5b4fc">MEMORY.md (Index)</text>
+    <text x="14" y="63" class="font-mono" font-size="10.5" fill="#a5b4fc">memory/*.md</text>
+    <text x="14" y="84" class="font-sans subtitle">Session-loaded index lines</text>
+    <text x="14" y="97" class="font-sans subtitle">&amp; linked memory bodies</text>
+  </g>
+
+  <!-- Card 3: Skill & Agent Pointers -->
+  <g transform="translate(458, 42)" filter="url(#glow-cyan)">
+    <rect width="193" height="106" rx="10" fill="url(#card-grad)" stroke="#a855f7" stroke-width="1.4" />
+    <text x="14" y="26" class="font-sans title" font-size="13.5">⚡ Skill Pointers</text>
+    <text x="14" y="46" class="font-mono" font-size="10.5" fill="#d8b4fe">skills/*/SKILL.md</text>
+    <text x="14" y="63" class="font-mono" font-size="10.5" fill="#d8b4fe">agents/*.md frontmatter</text>
+    <text x="14" y="84" class="font-sans subtitle">Model-invoked trigger</text>
+    <text x="14" y="97" class="font-sans subtitle">descriptions loaded every turn</text>
+  </g>
+
+  <!-- Card 4: Context Hooks -->
+  <g transform="translate(667, 42)" filter="url(#glow-cyan)">
+    <rect width="193" height="106" rx="10" fill="url(#card-grad)" stroke="#f59e0b" stroke-width="1.4" />
+    <text x="14" y="26" class="font-sans title" font-size="13.5">🪝 Context Hooks</text>
+    <text x="14" y="46" class="font-mono" font-size="10.5" fill="#fcd34d">SessionStart / PreCompact</text>
+    <text x="14" y="63" class="font-mono" font-size="10.5" fill="#fcd34d">UserPromptSubmit / Plugins</text>
+    <text x="14" y="84" class="font-sans subtitle">Measured injected payload</text>
+    <text x="14" y="97" class="font-sans subtitle">&amp; enabled plugin bloat</text>
+  </g>
+
+  <!-- Converging Connectors -->
+  <path d="M 136 148 L 136 168 Q 136 178 148 178 L 438 178 Q 450 178 450 188 L 450 198" fill="none" stroke="#38bdf8" stroke-width="1.8" opacity="0.7" />
+  <path d="M 345 148 L 345 168 Q 345 178 357 178 L 438 178 Q 450 178 450 188" fill="none" stroke="#818cf8" stroke-width="1.8" opacity="0.7" />
+  <path d="M 554 148 L 554 168 Q 554 178 542 178 L 462 178 Q 450 178 450 188" fill="none" stroke="#a855f7" stroke-width="1.8" opacity="0.7" />
+  <path d="M 763 148 L 763 168 Q 763 178 751 178 L 462 178 Q 450 178 450 188" fill="none" stroke="#f59e0b" stroke-width="1.8" opacity="0.7" />
+  <polygon points="450,202 445,193 455,193" fill="#818cf8" />
+
+  <!-- ==================== CENTER PRUNE ENGINE ==================== -->
+  <g transform="translate(80, 204)" filter="url(#glow-indigo)">
+    <rect width="740" height="122" rx="14" fill="url(#engine-grad)" stroke="#6366f1" stroke-width="2" />
+
+    <!-- Header Row -->
+    <rect x="20" y="16" width="38" height="38" rx="9" fill="#312e81" stroke="#818cf8" stroke-width="1.2" />
+    <text x="39" y="42" font-size="20" text-anchor="middle">✂️</text>
+
+    <text x="70" y="33" class="font-sans title" font-size="16">Prune Audit &amp; Single-Source-of-Truth Engine</text>
+    <text x="70" y="51" class="font-sans subtitle" fill="#cbd5e1">Auto-detects active harness • Parallel subagent batching (&gt;25 files) • Evidence-quoted verdicts</text>
+
+    <!-- Safety Badge -->
+    <rect x="526" y="16" width="194" height="24" rx="12" fill="#1e1b4b" stroke="#22c55e" stroke-width="1.2" />
+    <text x="623" y="32" class="font-mono pill" fill="#86efac" text-anchor="middle">📸 Snapshot Before Edit</text>
+
+    <!-- Harness Pills Row -->
+    <rect x="20" y="72" width="106" height="24" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1" />
+    <text x="73" y="88" class="font-mono pill" fill="#7dd3fc" text-anchor="middle">Claude Code</text>
+
+    <rect x="134" y="72" width="110" height="24" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="1" />
+    <text x="189" y="88" class="font-mono pill" fill="#6ee7b7" text-anchor="middle">OpenAI Codex</text>
+
+    <rect x="252" y="72" width="144" height="24" rx="6" fill="#0f172a" stroke="#a855f7" stroke-width="1" />
+    <text x="324" y="88" class="font-mono pill" fill="#d8b4fe" text-anchor="middle">Antigravity / Gemini</text>
+
+    <rect x="404" y="72" width="174" height="24" rx="6" fill="#0f172a" stroke="#64748b" stroke-width="1" />
+    <text x="491" y="88" class="font-mono pill" fill="#cbd5e1" text-anchor="middle">Cursor · Copilot · Windsurf</text>
+
+    <rect x="586" y="72" width="134" height="24" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="1" />
+    <text x="653" y="88" class="font-mono pill" fill="#fde68a" text-anchor="middle">Shared .agents/</text>
+  </g>
+
+  <!-- Diverging Connectors to 5 Verdicts -->
+  <line x1="450" y1="326" x2="450" y2="344" stroke="#818cf8" stroke-width="1.8" />
+  <line x1="117" y1="344" x2="783" y2="344" stroke="#475569" stroke-width="1.8" />
+  <line x1="117" y1="344" x2="117" y2="366" stroke="#10b981" stroke-width="1.8" />
+  <line x1="283.5" y1="344" x2="283.5" y2="366" stroke="#0ea5e9" stroke-width="1.8" />
+  <line x1="450" y1="344" x2="450" y2="366" stroke="#8b5cf6" stroke-width="1.8" />
+  <line x1="616.5" y1="344" x2="616.5" y2="366" stroke="#f59e0b" stroke-width="1.8" />
+  <line x1="783" y1="344" x2="783" y2="366" stroke="#f43f5e" stroke-width="1.8" />
+
+  <!-- ==================== BOTTOM 5 VERDICTS ==================== -->
+  <!-- KEEP -->
+  <g transform="translate(40, 368)">
+    <rect width="154" height="118" rx="10" fill="url(#card-grad)" stroke="#10b981" stroke-width="1.5" />
+    <rect x="12" y="12" width="62" height="22" rx="6" fill="#064e3b" />
+    <text x="43" y="27" class="font-mono verdict-title" fill="#34d399" text-anchor="middle">KEEP</text>
+    <text x="12" y="52" class="font-sans verdict-desc">Live, unique rules</text>
+    <text x="12" y="68" class="font-sans verdict-desc">&amp; protected user</text>
+    <text x="12" y="84" class="font-sans verdict-desc">constraints that</text>
+    <text x="12" y="100" class="font-sans verdict-desc">change behavior.</text>
+  </g>
+
+  <!-- TRIM -->
+  <g transform="translate(206.5, 368)">
+    <rect width="154" height="118" rx="10" fill="url(#card-grad)" stroke="#0ea5e9" stroke-width="1.5" />
+    <rect x="12" y="12" width="62" height="22" rx="6" fill="#0c4a6e" />
+    <text x="43" y="27" class="font-mono verdict-title" fill="#38bdf8" text-anchor="middle">TRIM</text>
+    <text x="12" y="52" class="font-sans verdict-desc">Live but wordy or</text>
+    <text x="12" y="68" class="font-sans verdict-desc">partially stale;</text>
+    <text x="12" y="84" class="font-sans verdict-desc">tightened with</text>
+    <text x="12" y="100" class="font-sans verdict-desc">exact replacement.</text>
+  </g>
+
+  <!-- MERGE -->
+  <g transform="translate(373, 368)">
+    <rect width="154" height="118" rx="10" fill="url(#card-grad)" stroke="#8b5cf6" stroke-width="1.5" />
+    <rect x="12" y="12" width="68" height="22" rx="6" fill="#3b0764" />
+    <text x="46" y="27" class="font-mono verdict-title" fill="#c084fc" text-anchor="middle">MERGE</text>
+    <text x="12" y="52" class="font-sans verdict-desc">Deduplicates rules</text>
+    <text x="12" y="68" class="font-sans verdict-desc">across sibling docs</text>
+    <text x="12" y="84" class="font-sans verdict-desc">(e.g. AGENTS.md</text>
+    <text x="12" y="100" class="font-sans verdict-desc">&amp; CLAUDE.md).</text>
+  </g>
+
+  <!-- ARCHIVE -->
+  <g transform="translate(539.5, 368)">
+    <rect width="154" height="118" rx="10" fill="url(#card-grad)" stroke="#f59e0b" stroke-width="1.5" />
+    <rect x="12" y="12" width="80" height="22" rx="6" fill="#451a03" />
+    <text x="52" y="27" class="font-mono verdict-title" fill="#fbbf24" text-anchor="middle">ARCHIVE</text>
+    <text x="12" y="52" class="font-sans verdict-desc">Keep historical doc</text>
+    <text x="12" y="68" class="font-sans verdict-desc">(audits, papers) on</text>
+    <text x="12" y="84" class="font-sans verdict-desc">disk; drop always-</text>
+    <text x="12" y="100" class="font-sans verdict-desc">loaded index line.</text>
+  </g>
+
+  <!-- DELETE -->
+  <g transform="translate(706, 368)">
+    <rect width="154" height="118" rx="10" fill="url(#card-grad)" stroke="#f43f5e" stroke-width="1.5" />
+    <rect x="12" y="12" width="76" height="22" rx="6" fill="#4c0519" />
+    <text x="50" y="27" class="font-mono verdict-title" fill="#fb7185" text-anchor="middle">DELETE</text>
+    <text x="12" y="52" class="font-sans verdict-desc">Finished work, dead</text>
+    <text x="12" y="68" class="font-sans verdict-desc">hooks, wrong facts,</text>
+    <text x="12" y="84" class="font-sans verdict-desc">env cache, or</text>
+    <text x="12" y="100" class="font-sans verdict-desc">default no-ops.</text>
+  </g>
+
+  <!-- Bottom Caption -->
+  <text x="450" y="505" class="font-sans" font-size="11" fill="#64748b" text-anchor="middle">Leaves git working tree uncommitted for review • Verifies syntax, links, and before/after byte sizes</text>
+</svg>
